@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mehdi &amp; Imen — Dimanche 20 Décembre 2026</title>
+  <meta name="description" content="Invitation au mariage de Mehdi &amp; Imen — Dimanche 20 décembre 2026 à Dream Palace, Jemmal." />
+
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FCF9F4'/%3E%3Cpath d='M32 10L37 27L54 32L37 37L32 54L27 37L10 32L27 27Z' fill='none' stroke='%23C89B3C' stroke-width='3'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Fixed Ivory & Blush Backdrop + Subtle Gold Pattern -->
+  <div class="fond-scene" aria-hidden="true">
+    <div class="fond-photo"></div>
+    <div class="fond-voile"></div>
+    <div class="fond-motif" id="fond-motif"></div>
+  </div>
+
+  <!-- =======================================================================
+       INTRO GATE & CEREMONY VIDEO (#ouverture)
+       ======================================================================= -->
+  <div id="ouverture" class="ouverture" role="dialog" aria-modal="true" aria-labelledby="ouverture-noms">
+    <div class="ouverture-backdrop" aria-hidden="true"></div>
+    <video
+      id="ouverture-video"
+      class="ouverture-video"
+      src="assets/intro_wedding.mp4"
+      muted
+      playsinline
+      preload="auto"
+      aria-hidden="true"
+    ></video>
+
+    <!-- Ivory & Gold Double Doors -->
+    <div class="gate-doors" aria-hidden="true">
+      <div class="gate-door gate-left"></div>
+      <div class="gate-door gate-right"></div>
+    </div>
+
+    <!-- Centered Gate Card -->
+    <div class="ouverture-contenu" id="ouverture-contenu">
+      <svg class="ouverture-etoile" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <path d="M20 2L24.5 15.5L38 20L24.5 24.5L20 38L15.5 24.5L2 20L15.5 15.5Z" stroke="#C89B3C" stroke-width="1.3" />
+        <rect x="9.5" y="9.5" width="21" height="21" transform="rotate(45 20 20)" stroke="#C89B3C" stroke-width="1" opacity="0.65" />
+      </svg>
+
+      <h1 id="ouverture-noms" class="ouverture-noms">MEHDI <span class="amp">&amp;</span> IMEN</h1>
+
+      <button id="ouvrir-btn" class="bouton-ouvrir" type="button" data-i18n="gateOpenBtn">
+        OUVRIR L’INVITATION
+      </button>
+
+      <p class="ouverture-musique" data-i18n="gateMusicNote">♪ AVEC MUSIQUE</p>
+    </div>
+
+    <button id="skip-intro-btn" class="skip-intro-btn" type="button" data-i18n="skipIntro" hidden>
+      Passer ▸
+    </button>
+  </div>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="site-nav" id="site-nav">
+    <nav class="nav-inner" aria-label="Navigation principale">
+      <span class="nav-spacer" aria-hidden="true"></span>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#lieu" data-i18n="navVenue">LIEU</a></li>
+      </ul>
+
+      <button class="lang-toggle" id="nav-lang-toggle" type="button" aria-label="Changer la langue FR / EN">
+        <span class="lang-opt active" data-lang="fr">FR</span>
+        <span class="lang-sep">/</span>
+        <span class="lang-opt" data-lang="en">EN</span>
+      </button>
+    </nav>
+    <div class="nav-progression" id="nav-progression" aria-hidden="true"></div>
+  </header>
+
+  <!-- Floating Music Button (bottom-right) -->
+  <button id="bouton-musique" class="bouton-musique barre" type="button" aria-pressed="false" aria-label="Activer ou couper la musique" title="Musique de mariage">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M9 18V6l10-2v12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+      <circle cx="6.5" cy="18" r="2.5" stroke="currentColor" stroke-width="1.8" />
+      <circle cx="16.5" cy="16" r="2.5" stroke="currentColor" stroke-width="1.8" />
+    </svg>
+  </button>
+
+  <main>
+    <!-- =====================================================================
+         SECTION 1 : HERO — Blurred Last Frame of Video + Centered Details
+         ===================================================================== -->
+    <header id="accueil" class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-vignette" aria-hidden="true"></div>
+
+      <button class="lang-toggle hero-lang-toggle" id="hero-lang-toggle" type="button" aria-label="Changer la langue FR / EN">
+        <span class="lang-opt active" data-lang="fr">FR</span>
+        <span class="lang-sep">/</span>
+        <span class="lang-opt" data-lang="en">EN</span>
+      </button>
+
+      <div class="hero-centre">
+        <!-- Almond / Vesica Piscis Gold Monogram -->
+        <div class="monogramme" aria-hidden="true">
+          <svg viewBox="0 0 134 177" fill="none">
+            <path d="M67 8C105 32 124 62 124 88.5C124 115 105 145 67 169C29 145 10 115 10 88.5C10 62 29 32 67 8Z" stroke="#C89B3C" stroke-width="1.4" />
+            <path d="M67 15C100 37 117 64 117 88.5C117 113 100 140 67 162C34 140 17 113 17 88.5C17 64 34 37 67 15Z" stroke="#C89B3C" stroke-width="0.9" opacity="0.6" />
+            <circle cx="67" cy="8" r="2.4" fill="#C89B3C" />
+            <circle cx="67" cy="169" r="2.4" fill="#C89B3C" />
+            <text x="41" y="70" class="mono-lettre">M</text>
+            <text x="67" y="96" text-anchor="middle" class="mono-amp">&amp;</text>
+            <text x="80" y="128" class="mono-lettre">I</text>
+          </svg>
+        </div>
+
+        <h2 class="hero-noms">MEHDI <span class="amp">&amp;</span> IMEN</h2>
+
+        <div class="filet-noms" aria-hidden="true">
+          <span class="filet"></span>
+          <span class="losange"></span>
+          <span class="filet"></span>
+        </div>
+
+        <p class="hero-invitation" data-i18n="heroInvite">
+          NOUS AVONS L’IMMENSE JOIE DE VOUS INVITER À CÉLÉBRER NOTRE MARIAGE
+        </p>
+
+        <!-- Gold Scratch-Off Pill -->
+        <div class="gratter-bloc">
+          <div class="gratter" id="gratter-zone">
+            <div class="gratter-texte" aria-live="polite" data-i18n="scratchDate">DIMANCHE 20 DÉCEMBRE 2026</div>
+            <canvas id="gratter-canvas" width="320" height="52" aria-label="Grattez pour révéler la date du mariage"></canvas>
+          </div>
+          <span class="gratter-aide" id="gratter-aide" data-i18n="scratchHint">✦ GRATTEZ POUR DÉCOUVRIR LA DATE ✦</span>
+          <button type="button" id="reveler-date-btn" class="reveler-lien" data-i18n="scratchReveal">ou cliquez pour révéler</button>
+        </div>
+
+        <p class="hero-lieu-resume" data-i18n="heroVenueLine">Dream Palace · Jemmal, Tunisie</p>
+      </div>
+
+      <a href="#intro" class="defiler" aria-label="Faites défiler pour découvrir">
+        <span class="defiler-losange"></span>
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6 8l6 6 6-6M6 13l6 6 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span data-i18n="scrollPrompt">FAITES DÉFILER POUR DÉCOUVRIR</span>
+      </a>
+    </header>
+
+    <!-- SECTION 2 : INTRO (sans carte de verset) -->
+    <section id="intro" class="section">
+      <div class="container">
+        <div class="intro-content reveal">
+          <p class="eyebrow">
+            <span class="eyebrow-trait" aria-hidden="true"></span>
+            <span data-i18n="storyEyebrow">NOUS NOUS MARIONS</span>
+          </p>
+          <h2 class="titre-section">
+            <span data-i18n="storyTitle1">Deux familles,</span><br />
+            <span class="titre-souligne" data-i18n="storyTitle2">une même joie</span>
+          </h2>
+          <p class="texte-doux" data-i18n="storyBody">
+            Après tant de beaux moments partagés, nous unirons nos vies entourés de celles et ceux qui nous sont chers. Votre présence est le plus précieux des cadeaux.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3 : COMPTE À REBOURS -->
+    <section id="compte-a-rebours" class="section section-centree section-ornement">
+      <div class="container">
+        <p class="eyebrow-centre reveal" data-i18n="cdEyebrow">LE GRAND JOUR APPROCHE</p>
+
+        <div class="infos-date-ligne reveal">
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.5" />
+              <path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+            <span data-i18n="cdDate">Dimanche 20 Décembre 2026</span>
+          </span>
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5" />
+              <path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+            <span data-i18n="cdTime">16:30</span>
+          </span>
+        </div>
+
+        <h2 class="titre-section titre-centre-souligne reveal" data-i18n="cdTitle">Compte à rebours</h2>
+
+        <div class="compteur reveal" id="compteur" aria-live="off">
+          <div class="compteur-item">
+            <span class="compteur-chiffre" id="cd-days">--</span>
+            <span class="compteur-label" data-i18n="cdDays">JOURS</span>
+          </div>
+          <div class="compteur-item">
+            <span class="compteur-chiffre" id="cd-hours">--</span>
+            <span class="compteur-label" data-i18n="cdHours">HEURES</span>
+          </div>
+          <div class="compteur-item">
+            <span class="compteur-chiffre" id="cd-minutes">--</span>
+            <span class="compteur-label" data-i18n="cdMin">MIN</span>
+          </div>
+          <div class="compteur-item">
+            <span class="compteur-chiffre" id="cd-seconds">--</span>
+            <span class="compteur-label" data-i18n="cdSec">SEC</span>
+          </div>
+        </div>
+
+        <p id="compteur-termine" class="compteur-termine" data-i18n="cdDone" hidden>
+          C’est le grand jour ! ✦
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 4 : LE LIEU & GOOGLE MAPS -->
+    <section id="lieu" class="section section-centree section-ornement">
+      <div class="container">
+        <p class="eyebrow-centre reveal" data-i18n="venueEyebrow">OÙ NOUS RETROUVER</p>
+        <h2 class="titre-section titre-centre-souligne reveal" data-i18n="venueTitle">Le lieu</h2>
+        <p class="lieu-nom reveal" id="venue-name">Dream Palace</p>
+        <p class="lieu-ville reveal" id="venue-address" data-i18n="venueAddress">Jemmal, Tunisie</p>
+
+        <div class="carte-lieu reveal-opacite">
+          <span class="coin tl" aria-hidden="true"></span>
+          <span class="coin tr" aria-hidden="true"></span>
+          <span class="coin bl" aria-hidden="true"></span>
+          <span class="coin br" aria-hidden="true"></span>
+          <iframe
+            id="venue-map-iframe"
+            title="Carte du lieu de réception — Dream Palace, Jemmal"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://maps.google.com/maps?q=35.6339782,10.7693756&t=&z=16&ie=UTF8&iwloc=&output=embed"
+          ></iframe>
+        </div>
+
+        <div class="boutons-lieu reveal">
+          <a
+            id="google-maps-btn"
+            href="https://maps.app.goo.gl/ANz21geCaE8eVjgw6"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-or"
+            data-i18n="btnDirections"
+          >
+            ITINÉRAIRE
+          </a>
+          <a
+            id="apple-maps-btn"
+            href="https://maps.apple.com/?ll=35.6339782,10.7693756&q=Dream%20Palace"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-contour"
+            data-i18n="btnAppleMaps"
+          >
+            OUVRIR DANS PLANS
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p class="footer-noms">Mehdi <span class="amp">&amp;</span> Imen</p>
+      <p class="footer-date">20 · 12 · 2026</p>
+      <p class="footer-heure">16:30</p>
+      <div class="rosace" aria-hidden="true">
+        <span class="ligne"></span>
+        <svg viewBox="0 0 28 28" fill="none">
+          <path d="M14 2L17 11L26 14L17 17L14 26L11 17L2 14L11 11Z" stroke="#C89B3C" stroke-width="1.2" />
+          <rect x="7" y="7" width="14" height="14" transform="rotate(45 14 14)" stroke="#C89B3C" stroke-width="0.9" opacity="0.65" />
+        </svg>
+        <span class="ligne"></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

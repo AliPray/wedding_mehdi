@@ -1,0 +1,9 @@
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Unused local backup / source media kept only locally
+assets/*_original.mp4
+assets/Couple_walking_down_*.mp4
+assets/wedding-classic-bg.jpg
+assets/125348949_*.jpg

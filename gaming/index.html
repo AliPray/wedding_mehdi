@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mehdi &amp; Imen — Wedding Invitation • December 20, 2026</title>
+  <meta name="description" content="Official wedding invitation for Mehdi &amp; Imen on Sunday, December 20, 2026 at Dream Palace, Jemmal. Open the gates to our Duo Queue for Life!" />
+
+  <!-- Inline SVG Favicon (rings + Hextech crystal) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23091428'/%3E%3Ccircle cx='25' cy='34' r='11' fill='none' stroke='%23C89B3C' stroke-width='4'/%3E%3Ccircle cx='39' cy='34' r='11' fill='none' stroke='%23C89B3C' stroke-width='4'/%3E%3Cpath d='M32 10L37 18L32 26L27 18Z' fill='%230AC8B9'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts : Runeterra/Hextech (Cinzel) + Editorial Wedding (Cormorant Garamond) + Body (Jost) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Fixed Hextech Midnight Navy backdrop + gold geometric lattice -->
+  <div class="fond-scene" aria-hidden="true">
+    <div class="fond-photo"></div>
+    <div class="fond-voile"></div>
+    <div class="fond-motif" id="fond-motif"></div>
+  </div>
+
+  <!-- Light canvas for cyan/gold Hextech sparks & peach petals -->
+  <canvas id="petals-canvas" aria-hidden="true"></canvas>
+
+  <!-- =======================================================================
+       AUTOMATIC LEAGUE OF LEGENDS HEXTECH GATE & CEREMONY VIDEO (#ouverture)
+       ======================================================================= -->
+  <div id="ouverture" class="ouverture" role="dialog" aria-modal="true" aria-labelledby="ouverture-noms">
+    <div class="ouverture-backdrop" aria-hidden="true"></div>
+    <video
+      id="ouverture-video"
+      class="ouverture-video"
+      src="assets/intro_1.mp4"
+      muted
+      playsinline
+      preload="auto"
+      aria-hidden="true"
+    ></video>
+    <canvas id="ouverture-video-canvas" class="ouverture-video-canvas" aria-hidden="true"></canvas>
+
+    <div class="ouverture-video-legende" id="ouverture-video-legende" aria-hidden="true">
+      <p class="video-kicker" data-i18n="videoKicker">The adventure begins</p>
+      <p class="video-noms">Mehdi <span>&amp;</span> Imen</p>
+      <p class="video-date">20 · 12 · 2026</p>
+    </div>
+
+    <!-- Left & Right 3D Hextech Double Gate Doors -->
+    <div class="gate-doors" aria-hidden="true">
+      <div class="gate-door gate-left">
+        <svg class="gate-svg" viewBox="0 0 400 800" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="gateGoldL" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#F0E6D2" />
+              <stop offset="45%" stop-color="#C89B3C" />
+              <stop offset="100%" stop-color="#785A28" />
+            </linearGradient>
+          </defs>
+          <rect x="0" y="0" width="400" height="800" fill="#091428" />
+          <rect x="20" y="20" width="368" height="760" fill="none" stroke="url(#gateGoldL)" stroke-width="3" opacity="0.7" />
+          <rect x="34" y="34" width="340" height="732" fill="none" stroke="#C89B3C" stroke-width="1" opacity="0.4" />
+          <path d="M388 160 H260 L210 210 V360 L290 400 L210 440 V590 L260 640 H388" fill="none" stroke="#0AC8B9" stroke-width="2" opacity="0.65" />
+          <path d="M388 260 H300 L265 295 V505 L300 540 H388" fill="none" stroke="url(#gateGoldL)" stroke-width="2.5" opacity="0.85" />
+          <path d="M60 120 L160 220 M60 680 L160 580" stroke="#C89B3C" stroke-width="1.5" opacity="0.4" />
+          <path d="M398 310 A90 90 0 0 0 398 490" fill="#0A1A34" stroke="url(#gateGoldL)" stroke-width="4" />
+          <path d="M398 338 A62 62 0 0 0 398 462" fill="none" stroke="#0AC8B9" stroke-width="2" />
+        </svg>
+      </div>
+
+      <div class="gate-door gate-right">
+        <svg class="gate-svg" viewBox="0 0 400 800" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="gateGoldR" x1="1" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#F0E6D2" />
+              <stop offset="45%" stop-color="#C89B3C" />
+              <stop offset="100%" stop-color="#785A28" />
+            </linearGradient>
+          </defs>
+          <rect x="0" y="0" width="400" height="800" fill="#091428" />
+          <rect x="12" y="20" width="368" height="760" fill="none" stroke="url(#gateGoldR)" stroke-width="3" opacity="0.7" />
+          <rect x="26" y="34" width="340" height="732" fill="none" stroke="#C89B3C" stroke-width="1" opacity="0.4" />
+          <path d="M12 160 H140 L190 210 V360 L110 400 L190 440 V590 L140 640 H12" fill="none" stroke="#0AC8B9" stroke-width="2" opacity="0.65" />
+          <path d="M12 260 H100 L135 295 V505 L100 540 H12" fill="none" stroke="url(#gateGoldR)" stroke-width="2.5" opacity="0.85" />
+          <path d="M340 120 L240 220 M340 680 L240 580" stroke="#C89B3C" stroke-width="1.5" opacity="0.4" />
+          <path d="M2 310 A90 90 0 0 1 2 490" fill="#0A1A34" stroke="url(#gateGoldR)" stroke-width="4" />
+          <path d="M2 338 A62 62 0 0 1 2 462" fill="none" stroke="#0AC8B9" stroke-width="2" />
+        </svg>
+      </div>
+    </div>
+
+    <!-- Central Hextech Crest & Rings on Closed Gate -->
+    <div class="ouverture-contenu" id="ouverture-contenu">
+      <div class="hextech-crest-wrap" aria-hidden="true">
+        <svg class="hextech-halo" viewBox="0 0 140 140" fill="none">
+          <circle cx="70" cy="70" r="64" stroke="#C89B3C" stroke-width="1.2" stroke-dasharray="8 6" opacity="0.7" />
+          <circle cx="70" cy="70" r="54" stroke="#0AC8B9" stroke-width="1.4" stroke-dasharray="18 10" opacity="0.8" />
+          <polygon points="70,8 124,39 124,101 70,132 16,101 16,39" stroke="#C89B3C" stroke-width="1.5" fill="rgba(9,20,40,0.86)" />
+          <circle cx="57" cy="73" r="14" stroke="#E3C875" stroke-width="3" />
+          <circle cx="83" cy="73" r="14" stroke="#E3C875" stroke-width="3" />
+          <path d="M70 36L77 48L70 60L63 48Z" fill="#0AC8B9" />
+        </svg>
+      </div>
+
+      <p class="ouverture-kicker" data-i18n="gateKicker">WEDDING INVITATION · DUO QUEUE FOR LIFE</p>
+      <h1 id="ouverture-noms" class="ouverture-noms">MEHDI <span class="amp">&amp;</span> IMEN</h1>
+      <p class="ouverture-sous" data-i18n="gateSub">December 20, 2026 · Dream Palace, Jemmal</p>
+      <p class="ouverture-statut" id="ouverture-statut" data-i18n="gateLoading">✦ PREPARING ENTRANCE… ✦</p>
+
+      <button id="ouvrir-son-btn" class="bouton-hextech-ouvrir" type="button" hidden>
+        <span class="btn-hex-inner" data-i18n="gateOpenBtn">OPEN INVITATION · ♪ WITH SOUND</span>
+      </button>
+    </div>
+
+    <button id="skip-intro-btn" class="skip-intro-btn" type="button" data-i18n="skipIntro">
+      Skip intro ▸
+    </button>
+  </div>
+
+  <!-- Sticky Navigation Bar (slides down after Hero, with Hextech progress bar) -->
+  <header class="site-nav" id="site-nav">
+    <nav class="nav-inner" aria-label="Main navigation">
+      <a href="#accueil" class="nav-brand">M <span>&amp;</span> I</a>
+
+      <div class="nav-right-controls">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#accueil" data-i18n="navHome">Invitation</a></li>
+          <li><a href="#compte-a-rebours" data-i18n="navCountdown">Countdown</a></li>
+          <li><a href="#maries" data-i18n="navChampions">Champions</a></li>
+          <li><a href="#programme" data-i18n="navQuest">The Quest</a></li>
+          <li><a href="#lieu" data-i18n="navVenue">Venue</a></li>
+        </ul>
+
+        <button class="lang-toggle" id="nav-lang-toggle" type="button" aria-label="Switch language EN / FR">
+          <span class="lang-opt active" data-lang="en">EN</span>
+          <span class="lang-sep">/</span>
+          <span class="lang-opt" data-lang="fr">FR</span>
+        </button>
+
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+    <div class="nav-progression" id="nav-progression" aria-hidden="true"></div>
+  </header>
+
+  <!-- Bottom-right Music Dock -->
+  <div class="musique-dock">
+    <button id="son-invite" class="son-invite" type="button" data-i18n="soundPrompt" hidden>
+      ♪ Enable sound
+    </button>
+    <button id="bouton-musique" class="bouton-musique barre" type="button" aria-pressed="false" aria-label="Toggle background music" title="League of Legends Music">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M9 18V6l10-2v12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        <circle cx="6.5" cy="18" r="2.5" stroke="currentColor" stroke-width="1.8" />
+        <circle cx="16.5" cy="16" r="2.5" stroke="currentColor" stroke-width="1.8" />
+      </svg>
+    </button>
+  </div>
+
+  <main>
+    <!-- =====================================================================
+         SECTION 1 : HERO (100dvh)
+         ===================================================================== -->
+    <header id="accueil" class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-vignette" aria-hidden="true"></div>
+
+      <!-- Language Toggle right at top-right of Hero -->
+      <button class="lang-toggle hero-lang-toggle" id="hero-lang-toggle" type="button" aria-label="Switch language EN / FR">
+        <span class="lang-opt active" data-lang="en">EN</span>
+        <span class="lang-sep">/</span>
+        <span class="lang-opt" data-lang="fr">FR</span>
+      </button>
+
+      <div class="container hero-layout">
+        <!-- Left column: Monogram + Names + Scratch-Off Date -->
+        <div class="hero-centre">
+          <div class="monogramme" aria-hidden="true">
+            <svg viewBox="0 0 134 177" fill="none">
+              <path d="M67 8C105 32 124 62 124 88.5C124 115 105 145 67 169C29 145 10 115 10 88.5C10 62 29 32 67 8Z" stroke="#C89B3C" stroke-width="1.7" fill="rgba(9,20,40,0.55)" />
+              <path d="M67 16C100 38 117 65 117 88.5C117 112 100 139 67 161C34 139 17 112 17 88.5C17 65 34 38 67 16Z" stroke="#0AC8B9" stroke-width="0.95" opacity="0.65" />
+              <path d="M67 3L71 9L67 15L63 9Z" fill="#0AC8B9" />
+              <circle cx="67" cy="169" r="2.8" fill="#C89B3C" />
+              <text x="41" y="70" class="mono-lettre">M</text>
+              <text x="67" y="96" text-anchor="middle" class="mono-amp">&amp;</text>
+              <text x="80" y="128" class="mono-lettre">I</text>
+            </svg>
+          </div>
+
+          <p class="hero-badge" data-i18n="heroBadge">✦ Duo Queue for Life ✦</p>
+          <h2 class="hero-noms">MEHDI <span class="amp">&amp;</span> IMEN</h2>
+
+          <div class="filet-noms" aria-hidden="true">
+            <span class="filet"></span>
+            <span class="losange"></span>
+            <span class="filet"></span>
+          </div>
+
+          <p class="hero-invitation" data-i18n="heroInvite">
+            WE JOYFULLY INVITE YOU TO CELEBRATE OUR WEDDING
+          </p>
+
+          <!-- Interactive Scratch-Off Date -->
+          <div class="gratter-bloc">
+            <div class="gratter" id="gratter-zone">
+              <div class="gratter-texte" id="gratter-texte" aria-live="polite" data-i18n="scratchDate">SUNDAY, DECEMBER 20, 2026</div>
+              <canvas id="gratter-canvas" width="320" height="54" aria-label="Scratch to reveal the wedding date"></canvas>
+            </div>
+            <div class="gratter-actions">
+              <span class="gratter-aide" id="gratter-aide" data-i18n="scratchHint">✦ SCRATCH TO REVEAL THE DATE ✦</span>
+              <button type="button" id="reveler-date-btn" class="reveler-lien" data-i18n="scratchReveal">or click to reveal</button>
+            </div>
+          </div>
+
+          <p class="hero-lieu-resume" data-i18n="heroVenueLine">Dream Palace · Jemmal, Tunisia · 4:30 PM</p>
+
+          <button type="button" id="replay-gate-btn" class="replay-gate-btn" data-i18n="replayGate">
+            ↺ Replay gate entrance
+          </button>
+        </div>
+
+        <!-- Right column: Shared Save The Date Card -->
+        <div class="hero-carte-bloc">
+          <div class="save-date-frame">
+            <div class="hextech-corner tl" aria-hidden="true"></div>
+            <div class="hextech-corner tr" aria-hidden="true"></div>
+            <div class="hextech-corner bl" aria-hidden="true"></div>
+            <div class="hextech-corner br" aria-hidden="true"></div>
+            <img
+              src="assets/save-the-date.jpg"
+              alt="Save The Date — The Wedding of Mehdi & Imen — 20/12/2026"
+              class="save-date-img"
+            />
+          </div>
+          <p class="carte-legende" data-i18n="cardCaption">Our Official Save The Date</p>
+        </div>
+      </div>
+
+      <a href="#intro" class="defiler" aria-label="Scroll down to discover">
+        <span class="defiler-losange"></span>
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6 8l6 6 6-6M6 13l6 6 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span data-i18n="scrollPrompt">SCROLL TO DISCOVER</span>
+      </a>
+    </header>
+
+    <!-- SECTION 2 : INTRODUCTION & ARCH QUOTE -->
+    <section id="intro" class="section intro-section">
+      <div class="container">
+        <div class="intro-content reveal">
+          <p class="eyebrow">
+            <span class="eyebrow-trait" aria-hidden="true"></span>
+            <span data-i18n="introEyebrow">WE ARE GETTING MARRIED</span>
+          </p>
+          <h2 class="titre-section">
+            <span data-i18n="introTitle1">Two families,</span><br />
+            <span class="titre-souligne" data-i18n="introTitle2">one shared joy</span>
+          </h2>
+          <p class="texte-doux" data-i18n="introBody">
+            After sharing countless adventures, laughter, and unforgettable victories side by side, we are uniting our lives surrounded by the people we love most. Your presence is our greatest gift.
+          </p>
+        </div>
+
+        <div class="cadre-arche verre reveal">
+          <div class="arche-ornement" aria-hidden="true">✦</div>
+          <blockquote class="arche-citation" data-i18n="quoteText">
+            “Among the greatest bonds are two hearts that choose to walk the same lane together—with patience, tenderness, and loyalty for a lifetime.”
+          </blockquote>
+          <p class="arche-source" data-i18n="quoteSource">MEHDI &amp; IMEN · DUO QUEUE FOR ETERNITY</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIBBON DIVIDER -->
+    <div class="bande-ruban reveal" aria-hidden="true">
+      <div class="bande-inner">
+        <svg class="bande-rings" viewBox="0 0 72 40" fill="none">
+          <circle cx="26" cy="20" r="12" stroke="#C89B3C" stroke-width="2.4" />
+          <circle cx="46" cy="20" r="12" stroke="#C89B3C" stroke-width="2.4" />
+          <path d="M36 9L39 14L36 19L33 14Z" fill="#0AC8B9" />
+        </svg>
+        <p data-i18n="ribbonText">SAVE THE DATE • DECEMBER 20, 2026 • THE HEXTECH VOW</p>
+      </div>
+    </div>
+
+    <!-- SECTION 3 : COUNTDOWN -->
+    <section id="compte-a-rebours" class="section section-centree section-ornement">
+      <div class="container">
+        <p class="eyebrow-centre reveal" data-i18n="cdEyebrow">THE BIG DAY IS APPROACHING</p>
+
+        <div class="infos-date-ligne reveal">
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.6" />
+              <path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+            </svg>
+            <span data-i18n="cdDate">Sunday, December 20, 2026</span>
+          </span>
+          <span class="sep" aria-hidden="true">·</span>
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6" />
+              <path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+            </svg>
+            <span data-i18n="cdTime">4:30 PM — Late Night</span>
+          </span>
+        </div>
+
+        <h2 class="titre-section reveal" data-i18n="cdTitle">Countdown</h2>
+
+        <div class="compteur verre reveal" id="compteur" aria-live="off">
+          <div class="compteur-item">
+            <span class="compteur-chiffre" id="cd-days">--</span>
+            <span class="compteur-label" data-i18n="cdDays">DAYS</span>
+          </div>
+          <div class="compteur-item">
+            <span class="compteur-chiffre" id="cd-hours">--</span>
+            <span class="compteur-label" data-i18n="cdHours">HOURS</span>
+          </div>
+          <div class="compteur-item">
+            <span class="compteur-chiffre" id="cd-minutes">--</span>
+            <span class="compteur-label" data-i18n="cdMin">MIN</span>
+          </div>
+          <div class="compteur-item">
+            <span class="compteur-chiffre" id="cd-seconds">--</span>
+            <span class="compteur-label" data-i18n="cdSec">SEC</span>
+          </div>
+        </div>
+
+        <p id="compteur-termine" class="compteur-termine" data-i18n="cdDone" hidden>
+          Today is the big day! ✦ Victory of Love ✦
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 4 : BRIDE & GROOM — LEAGUE OF LEGENDS CHAMPION CARDS -->
+    <section id="maries" class="section section-ornement">
+      <div class="container container-large">
+        <div class="section-header-centre reveal">
+          <p class="eyebrow-centre" data-i18n="champEyebrow">CHAMPION SELECT</p>
+          <h2 class="titre-section" data-i18n="champTitle">Bride &amp; Groom</h2>
+          <p class="texte-doux" data-i18n="champSub">
+            Every legend needs the perfect duo partner. Meet the two champions locking in forever.
+          </p>
+        </div>
+
+        <div class="champions-grid">
+          <!-- Champion Card: Mehdi -->
+          <article class="champion-card verre reveal">
+            <div class="hextech-corner tl" aria-hidden="true"></div>
+            <div class="hextech-corner tr" aria-hidden="true"></div>
+            <div class="hextech-corner bl" aria-hidden="true"></div>
+            <div class="hextech-corner br" aria-hidden="true"></div>
+
+            <div class="champion-header">
+              <div class="champion-avatar" aria-hidden="true">
+                <span>M</span>
+              </div>
+              <div>
+                <span class="role-badge role-support" data-i18n="mehdiRole">Devoted Support</span>
+                <h3 class="champion-nom">Mehdi</h3>
+                <p class="champion-titre" data-i18n="mehdiEpithet">“Guardian of Smiles”</p>
+              </div>
+            </div>
+
+            <p class="champion-bio" data-i18n="mehdiBio">
+              Always on the front line to protect the people he loves, make Imen laugh in every situation, and keep the team spirit shining at its brightest.
+            </p>
+
+            <div class="stats-list">
+              <div class="stat-row">
+                <span data-i18n="mehdiStat1">Patience &amp; Kindness</span>
+                <span class="stat-rang" data-i18n="mehdiRank1">Mastery 7 · S+</span>
+              </div>
+              <div class="stat-bar"><span style="width: 98%"></span></div>
+
+              <div class="stat-row">
+                <span data-i18n="mehdiStat2">Humor &amp; Wit</span>
+                <span class="stat-rang">100%</span>
+              </div>
+              <div class="stat-bar"><span style="width: 96%"></span></div>
+
+              <div class="stat-row">
+                <span data-i18n="mehdiStat3">Botlane Devotion</span>
+                <span class="stat-rang" data-i18n="mehdiRank3">Infinite</span>
+              </div>
+              <div class="stat-bar"><span style="width: 100%"></span></div>
+            </div>
+
+            <div class="summoner-spells">
+              <span class="spell-chip" data-i18n="mehdiSpell1">✦ R: Eternal Promise</span>
+              <span class="spell-chip" data-i18n="mehdiSpell2">♥ Passive: Heart of Gold</span>
+            </div>
+          </article>
+
+          <!-- Synergy Bridge -->
+          <div class="synergy-bridge reveal" aria-label="Duo synergy">
+            <div class="synergy-crest">
+              <svg viewBox="0 0 64 40" fill="none" aria-hidden="true">
+                <circle cx="24" cy="20" r="11" stroke="#E3C875" stroke-width="2.6" />
+                <circle cx="40" cy="20" r="11" stroke="#E3C875" stroke-width="2.6" />
+                <path d="M32 6L35 12L32 18L29 12Z" fill="#0AC8B9" />
+              </svg>
+              <span data-i18n="synergyValue">100%<br />Synergy</span>
+            </div>
+            <p class="synergy-note" data-i18n="synergyNote">Duo Locked In</p>
+          </div>
+
+          <!-- Champion Card: Imen -->
+          <article class="champion-card verre reveal">
+            <div class="hextech-corner tl" aria-hidden="true"></div>
+            <div class="hextech-corner tr" aria-hidden="true"></div>
+            <div class="hextech-corner bl" aria-hidden="true"></div>
+            <div class="hextech-corner br" aria-hidden="true"></div>
+
+            <div class="champion-header">
+              <div class="champion-avatar avatar-imen" aria-hidden="true">
+                <span>I</span>
+              </div>
+              <div>
+                <span class="role-badge role-carry" data-i18n="imenRole">Carry of His Heart</span>
+                <h3 class="champion-nom">Imen</h3>
+                <p class="champion-titre" data-i18n="imenEpithet">“Light of the Rift”</p>
+              </div>
+            </div>
+
+            <p class="champion-bio" data-i18n="imenBio">
+              Graceful, radiant, and a brilliant strategist—she illuminates every chapter of their journey together with warmth, joy, and a critical-strike smile.
+            </p>
+
+            <div class="stats-list">
+              <div class="stat-row">
+                <span data-i18n="imenStat1">Charm &amp; Elegance</span>
+                <span class="stat-rang" data-i18n="imenRank1">Mastery 7 · S+</span>
+              </div>
+              <div class="stat-bar"><span style="width: 100%"></span></div>
+
+              <div class="stat-row">
+                <span data-i18n="imenStat2">Critical Smile</span>
+                <span class="stat-rang">100%</span>
+              </div>
+              <div class="stat-bar"><span style="width: 97%"></span></div>
+
+              <div class="stat-row">
+                <span data-i18n="imenStat3">Team Spirit</span>
+                <span class="stat-rang">Challenger</span>
+              </div>
+              <div class="stat-bar"><span style="width: 96%"></span></div>
+            </div>
+
+            <div class="summoner-spells">
+              <span class="spell-chip" data-i18n="imenSpell1">✦ R: Endless Love</span>
+              <span class="spell-chip" data-i18n="imenSpell2">✿ Passive: Floral Grace</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5 : TIMELINE — THE WEDDING QUEST -->
+    <section id="programme" class="section section-ornement">
+      <div class="container">
+        <div class="section-header-centre reveal">
+          <p class="eyebrow-centre" data-i18n="questEyebrow">QUEST LOG</p>
+          <h2 class="titre-section" data-i18n="questTitle">Wedding Schedule</h2>
+          <p class="texte-doux" data-i18n="questSub">Five chapters to celebrate our union, from guest arrival to the final dance.</p>
+        </div>
+
+        <ol class="timeline" id="timeline">
+          <li class="etape reveal">
+            <div class="etape-pastille" aria-hidden="true">I</div>
+            <div class="etape-contenu verre">
+              <div class="etape-meta">
+                <span class="etape-heure" data-i18n="q1Time">4:30 PM</span>
+                <span class="etape-tag" data-i18n="q1Tag">Phase 1 · Lobby</span>
+              </div>
+              <h3 data-i18n="q1Title">Guest Welcome</h3>
+              <p data-i18n="q1Desc">Warm welcome, refreshing drinks, and joyful reunions set to soft music.</p>
+            </div>
+          </li>
+
+          <li class="etape reveal">
+            <div class="etape-pastille" aria-hidden="true">II</div>
+            <div class="etape-contenu verre">
+              <div class="etape-meta">
+                <span class="etape-heure" data-i18n="q2Time">5:30 PM</span>
+                <span class="etape-tag" data-i18n="q2Tag">Phase 2 · The Vow</span>
+              </div>
+              <h3 data-i18n="q2Title">Ceremony &amp; Ring Exchange</h3>
+              <p data-i18n="q2Desc">The heartfelt moment when Mehdi &amp; Imen say “I Do” for life.</p>
+            </div>
+          </li>
+
+          <li class="etape reveal">
+            <div class="etape-pastille" aria-hidden="true">III</div>
+            <div class="etape-contenu verre">
+              <div class="etape-meta">
+                <span class="etape-heure" data-i18n="q3Time">7:00 PM</span>
+                <span class="etape-tag" data-i18n="q3Tag">Phase 3 · Joy Buff</span>
+              </div>
+              <h3 data-i18n="q3Title">Cocktail &amp; Photo Session</h3>
+              <p data-i18n="q3Desc">Appetizers, laughter, and keepsake portraits with the whole squad together.</p>
+            </div>
+          </li>
+
+          <li class="etape reveal">
+            <div class="etape-pastille" aria-hidden="true">IV</div>
+            <div class="etape-contenu verre">
+              <div class="etape-meta">
+                <span class="etape-heure" data-i18n="q4Time">8:30 PM</span>
+                <span class="etape-tag" data-i18n="q4Tag">Phase 4 · Grand Banquet</span>
+              </div>
+              <h3 data-i18n="q4Title">Gala Dinner &amp; Wedding Cake</h3>
+              <p data-i18n="q4Desc">A festive dinner shared together, followed by cutting the wedding cake and toasts.</p>
+            </div>
+          </li>
+
+          <li class="etape reveal">
+            <div class="etape-pastille" aria-hidden="true">V</div>
+            <div class="etape-contenu verre">
+              <div class="etape-meta">
+                <span class="etape-heure" data-i18n="q5Time">10:30 PM</span>
+                <span class="etape-tag" data-i18n="q5Tag">Phase 5 · Pentakill</span>
+              </div>
+              <h3 data-i18n="q5Title">First Dance &amp; Celebration Party</h3>
+              <p data-i18n="q5Desc">Hit the dance floor and celebrate this victory late into the night!</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- SECTION 6 : VENUE & FRAMED HEXTECH MAP -->
+    <section id="lieu" class="section section-centree section-ornement">
+      <div class="container">
+        <p class="eyebrow-centre reveal" data-i18n="venueEyebrow">WHERE TO FIND US</p>
+        <h2 class="titre-section reveal" data-i18n="venueTitle">The Venue</h2>
+        <p class="lieu-nom reveal" id="venue-name">Dream Palace</p>
+        <p class="lieu-ville reveal" id="venue-address" data-i18n="venueAddress">JQM9+9JH, Jemmal, Tunisia</p>
+
+        <div class="carte-lieu reveal-opacite">
+          <span class="coin tl" aria-hidden="true"></span>
+          <span class="coin tr" aria-hidden="true"></span>
+          <span class="coin bl" aria-hidden="true"></span>
+          <span class="coin br" aria-hidden="true"></span>
+          <iframe
+            id="venue-map-iframe"
+            title="Reception Venue Map — Dream Palace, Jemmal"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://maps.google.com/maps?q=35.6339782,10.7693756&t=&z=16&ie=UTF8&iwloc=&output=embed"
+          ></iframe>
+        </div>
+
+        <div class="boutons-lieu reveal">
+          <a
+            id="google-maps-btn"
+            href="https://maps.app.goo.gl/ANz21geCaE8eVjgw6"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-or"
+            data-i18n="btnDirections"
+          >
+            DIRECTIONS
+          </a>
+          <a
+            id="apple-maps-btn"
+            href="https://maps.apple.com/?ll=35.6339782,10.7693756&q=Dream%20Palace"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-contour"
+            data-i18n="btnAppleMaps"
+          >
+            OPEN IN MAPS
+          </a>
+          <button id="add-calendar-btn" type="button" class="btn-contour" data-i18n="btnCalendar">
+            ADD TO CALENDAR
+          </button>
+        </div>
+
+        <!-- Practical Info Cards -->
+        <div class="cartes-infos reveal">
+          <div class="info-carte verre">
+            <h3 data-i18n="info1Title">Dress Code</h3>
+            <ul>
+              <li data-i18n="info1Line1">Elegant evening attire.</li>
+              <li data-i18n="info1Line2">A touch of gold, ivory, or soft peach will blend wonderfully with the celebration.</li>
+            </ul>
+          </div>
+          <div class="info-carte verre">
+            <h3 data-i18n="info2Title">Arrival &amp; Notes</h3>
+            <ul>
+              <li data-i18n="info2Line1">Doors open at 4:30 PM at Dream Palace.</li>
+              <li data-i18n="info2Line2">Your smile and good vibes are the greatest buffs for this special evening!</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <p class="footer-noms">Mehdi <span class="amp">&amp;</span> Imen</p>
+      <p class="footer-date">20 · 12 · 2026 &nbsp;|&nbsp; Dream Palace · Jemmal</p>
+      <div class="rosace" aria-hidden="true">
+        <span class="ligne"></span>
+        <svg viewBox="0 0 28 28" fill="none">
+          <path d="M14 2L17 11L26 14L17 17L14 26L11 17L2 14L11 11Z" stroke="#C89B3C" stroke-width="1.3" />
+          <circle cx="14" cy="14" r="2.4" fill="#0AC8B9" />
+        </svg>
+        <span class="ligne"></span>
+      </div>
+      <p class="footer-note" data-i18n="footerNote">Duo Queue for Life</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

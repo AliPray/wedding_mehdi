@@ -1,0 +1,1058 @@
+/* ==========================================================================
+   Mehdi & Imen — Classic Ivory, Blush & Champagne Gold Wedding Edition
+   Simple reference layout + blurred video last-frame Hero
+   ========================================================================== */
+
+:root {
+  --fond: #fcf9f4;
+  --fond-doux: #f7efe6;
+  --blush: #f3d5c0;
+  --encre: #2c211b;
+  --encre-doux: #685549;
+  --or: #c89b3c;
+  --or-clair: #e3c875;
+  --or-fonce: #8c6823;
+  --terracotta: #b4553b;
+
+  --verre: rgba(255, 255, 255, 0.84);
+  --verre-bord: rgba(200, 155, 60, 0.34);
+  --ombre: 0 18px 46px rgba(44, 33, 27, 0.08);
+  --ombre-or: 0 10px 28px rgba(200, 155, 60, 0.22);
+
+  --police-titres: 'Cormorant Garamond', Georgia, serif;
+  --police-corps: 'Jost', system-ui, -apple-system, sans-serif;
+
+  --courbe: cubic-bezier(0.22, 1, 0.36, 1);
+  --largeur-max: 680px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  background-color: var(--fond);
+  color: var(--encre);
+  font-family: var(--police-corps);
+  line-height: 1.65;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* ==========================================================================
+   Fixed Ivory & Blush Backdrop + Subtle Gold Pattern
+   ========================================================================== */
+.fond-scene {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.fond-photo {
+  position: absolute;
+  inset: 0;
+  background-image: url("assets/hero-last-frame.jpg");
+  background-size: cover;
+  background-position: center;
+  opacity: 0.12;
+  filter: blur(8px);
+  transform: scale(1.06);
+}
+
+.fond-voile {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 12% 15%, rgba(243, 213, 192, 0.45), transparent 46%),
+    radial-gradient(circle at 88% 22%, rgba(227, 200, 117, 0.2), transparent 44%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(252, 249, 244, 0.94) 55%, rgba(247, 239, 229, 0.97) 100%);
+}
+
+.fond-motif {
+  position: absolute;
+  inset: -72px;
+  opacity: 0.12;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23C89B3C' stroke-width='0.75'%3E%3Crect x='14' y='14' width='44' height='44'/%3E%3Crect x='14' y='14' width='44' height='44' transform='rotate(45 36 36)'/%3E%3Ccircle cx='36' cy='36' r='6' opacity='0.5'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 72px 72px;
+  will-change: transform;
+}
+
+/* ==========================================================================
+   Intro Gate & Video Curtain (#ouverture)
+   ========================================================================== */
+.ouverture {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: var(--fond);
+  transition: opacity 0.95s var(--courbe), transform 0.95s var(--courbe), visibility 0.95s;
+}
+
+.ouverture.fermee {
+  opacity: 0;
+  transform: scale(1.04);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.ouverture.instant-reset,
+.ouverture.instant-reset .gate-door,
+.ouverture.instant-reset .ouverture-contenu {
+  transition: none !important;
+}
+
+.ouverture-backdrop {
+  position: absolute;
+  inset: -20px;
+  background-image: url("assets/hero-last-frame.jpg");
+  background-size: cover;
+  background-position: center;
+  filter: blur(18px) brightness(0.65);
+  transform: scale(1.06);
+  z-index: 0;
+}
+
+.ouverture-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 47% center;
+  z-index: 1;
+}
+
+.gate-doors {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  pointer-events: none;
+}
+
+.gate-door {
+  height: 100%;
+  background: var(--fond);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23C89B3C' stroke-width='0.75' opacity='0.12'%3E%3Crect x='14' y='14' width='44' height='44'/%3E%3Crect x='14' y='14' width='44' height='44' transform='rotate(45 36 36)'/%3E%3C/g%3E%3C/svg%3E");
+  transition: transform 1.25s var(--courbe), opacity 0.9s ease;
+}
+
+.gate-left {
+  border-right: 1px solid rgba(200, 155, 60, 0.42);
+}
+
+.gate-right {
+  border-left: 1px solid rgba(200, 155, 60, 0.42);
+}
+
+.ouverture.portes-ouvertes .gate-left {
+  transform: translateX(-102%);
+  opacity: 0;
+}
+
+.ouverture.portes-ouvertes .gate-right {
+  transform: translateX(102%);
+  opacity: 0;
+}
+
+.ouverture-contenu {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  padding: 36px 28px;
+  border-radius: 20px;
+  background: rgba(255, 253, 249, 0.92);
+  border: 1px solid rgba(200, 155, 60, 0.38);
+  box-shadow: var(--ombre);
+  transition: opacity 0.55s var(--courbe), transform 0.55s var(--courbe);
+}
+
+.ouverture.portes-ouvertes .ouverture-contenu {
+  opacity: 0;
+  transform: scale(0.95);
+  pointer-events: none;
+}
+
+.ouverture-etoile {
+  width: 34px;
+  height: 34px;
+  margin: 0 auto 14px;
+}
+
+.ouverture-noms {
+  margin: 0 0 24px;
+  font-family: var(--police-titres);
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--encre);
+}
+
+.ouverture-noms .amp {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--or);
+}
+
+.bouton-ouvrir {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 32px;
+  border-radius: 999px;
+  border: 1px solid var(--or-fonce);
+  background: linear-gradient(135deg, #dfc078 0%, #c89b3c 55%, #a27722 100%);
+  color: #ffffff;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  cursor: pointer;
+  box-shadow: var(--ombre-or);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.bouton-ouvrir:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 32px rgba(200, 155, 60, 0.34);
+}
+
+.ouverture-musique {
+  margin: 16px 0 0;
+  font-size: 0.68rem;
+  letter-spacing: 0.24em;
+  color: var(--or-fonce);
+}
+
+.skip-intro-btn {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  z-index: 4;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(200, 155, 60, 0.5);
+  background: rgba(255, 255, 255, 0.88);
+  color: var(--encre);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   Sticky Top Bar & Language Toggle
+   ========================================================================== */
+.site-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  background: rgba(252, 249, 244, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(200, 155, 60, 0.24);
+  transform: translateY(-105%);
+  transition: transform 0.45s var(--courbe);
+}
+
+.site-nav.visible {
+  transform: translateY(0);
+}
+
+.nav-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+
+.nav-links {
+  display: flex;
+  justify-content: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  text-decoration: none;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--encre);
+}
+
+.nav-links a:hover {
+  color: var(--or-fonce);
+}
+
+.lang-toggle {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(200, 155, 60, 0.5);
+  background: rgba(255, 255, 255, 0.88);
+  color: var(--encre-doux);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  cursor: pointer;
+}
+
+.lang-toggle .lang-opt.active {
+  color: var(--or-fonce);
+  font-weight: 600;
+}
+
+.lang-toggle .lang-sep {
+  opacity: 0.4;
+}
+
+.hero-lang-toggle {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  z-index: 4;
+}
+
+.nav-progression {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--or), var(--blush), var(--or-clair));
+}
+
+/* ==========================================================================
+   Floating Music Button
+   ========================================================================== */
+.bouton-musique {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 65;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid var(--or);
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--or-fonce);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: var(--ombre);
+  transition: transform 0.2s;
+}
+
+.bouton-musique:hover {
+  transform: scale(1.06);
+}
+
+.bouton-musique svg {
+  width: 20px;
+  height: 20px;
+}
+
+.bouton-musique.barre::after {
+  content: "";
+  position: absolute;
+  width: 24px;
+  height: 1.6px;
+  background: var(--terracotta);
+  transform: rotate(-45deg);
+}
+
+/* ==========================================================================
+   HERO — Softly Blurred Last Frame of Video + Warm Ivory Mist + Details on Top
+   ========================================================================== */
+.hero {
+  position: relative;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 54px 20px 76px;
+  overflow: hidden;
+  text-align: center;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: -8px;
+  background-image: url("assets/hero-last-frame.jpg");
+  background-size: cover;
+  background-position: 47% center;
+  filter: blur(1.5px);
+  transform: scale(1.015);
+  z-index: 0;
+}
+
+.hero-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(circle at 50% 48%, rgba(22, 16, 12, 0.26) 0%, rgba(16, 12, 9, 0.56) 85%),
+    linear-gradient(180deg, rgba(18, 13, 10, 0.34) 0%, rgba(16, 12, 9, 0.52) 100%);
+}
+
+.hero-centre {
+  position: relative;
+  z-index: 2;
+  max-width: 560px;
+  width: 100%;
+  text-shadow: 0 2px 16px rgba(12, 9, 6, 0.65);
+}
+
+.monogramme {
+  width: 110px;
+  margin: 0 auto 14px;
+  filter: drop-shadow(0 3px 12px rgba(0, 0, 0, 0.45));
+}
+
+.mono-lettre {
+  font-family: var(--police-titres);
+  font-size: 25px;
+  font-weight: 700;
+  fill: #f7e6bf;
+}
+
+.mono-amp {
+  font-family: var(--police-titres);
+  font-style: italic;
+  font-size: 24px;
+  fill: var(--or-clair);
+}
+
+.hero-noms {
+  margin: 0;
+  font-family: var(--police-titres);
+  font-size: clamp(2.1rem, 5.2vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #f7e6bf;
+}
+
+.hero-noms .amp {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--or-clair);
+}
+
+.filet-noms {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  max-width: 220px;
+  margin: 12px auto 16px;
+}
+
+.filet-noms .filet {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--or-clair), transparent);
+}
+
+.filet-noms .losange {
+  width: 7px;
+  height: 7px;
+  background: var(--or-clair);
+  transform: rotate(45deg);
+}
+
+.hero-invitation {
+  margin: 0 auto 22px;
+  max-width: 340px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  line-height: 1.75;
+  color: #fffdf9;
+}
+
+.gratter-bloc {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.gratter {
+  position: relative;
+  width: min(320px, 100%);
+  height: 52px;
+  border-radius: 999px;
+  border: 1.5px solid var(--or-clair);
+  background: rgba(255, 253, 249, 0.94);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  box-shadow: var(--ombre-or);
+  user-select: none;
+  text-shadow: none;
+}
+
+.gratter-texte {
+  font-family: var(--police-titres);
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--encre);
+}
+
+#gratter-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  touch-action: none;
+  transition: opacity 0.6s var(--courbe);
+}
+
+#gratter-canvas.revele {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.gratter-aide {
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  color: #f5e2ba;
+}
+
+.reveler-lien {
+  background: none;
+  border: 0;
+  padding: 0;
+  font-size: 0.7rem;
+  color: #f5e2ba;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.hero-lieu-resume {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: #fffdf9;
+}
+
+.defiler {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-decoration: none;
+  color: #f7e6bf;
+  font-size: 0.64rem;
+  letter-spacing: 0.22em;
+  z-index: 3;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+}
+
+.defiler-losange {
+  width: 6px;
+  height: 6px;
+  background: var(--or);
+  transform: rotate(45deg);
+}
+
+.defiler svg {
+  width: 16px;
+  height: 16px;
+  animation: rebond 2s infinite;
+}
+
+@keyframes rebond {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(5px); }
+}
+
+/* ==========================================================================
+   Simple Sections (Classic Ivory, Blush & Gold Colors)
+   ========================================================================== */
+.container {
+  width: 100%;
+  max-width: var(--largeur-max);
+  margin: 0 auto;
+  padding: 0 22px;
+}
+
+.section {
+  position: relative;
+  padding: 84px 0;
+}
+
+.section-centree {
+  text-align: center;
+}
+
+.section-ornement::before {
+  content: "✦";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  background: var(--fond);
+  color: var(--or);
+  font-size: 0.9rem;
+}
+
+.section-ornement::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(76%, 540px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(200, 155, 60, 0.42), transparent);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 10px;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--or-fonce);
+}
+
+.eyebrow-trait {
+  display: inline-block;
+  width: 34px;
+  height: 1px;
+  background: var(--or);
+}
+
+.eyebrow-centre {
+  margin: 0 0 12px;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--or-fonce);
+}
+
+.titre-section {
+  margin: 0 0 18px;
+  font-family: var(--police-titres);
+  font-size: clamp(2.1rem, 4.8vw, 3rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--encre);
+}
+
+.titre-souligne {
+  position: relative;
+  display: inline-block;
+}
+
+.titre-souligne::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 56px;
+  height: 1.5px;
+  background: var(--or);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.8s var(--courbe) 0.2s;
+}
+
+.reveal.visible .titre-souligne::after {
+  transform: scaleX(1);
+}
+
+.titre-centre-souligne {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 14px;
+}
+
+.titre-centre-souligne::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 44px;
+  height: 1.5px;
+  background: var(--or);
+}
+
+.texte-doux {
+  margin: 0;
+  color: var(--encre-doux);
+  font-size: 1rem;
+}
+
+/* Countdown */
+.infos-date-ligne {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 22px;
+  margin-bottom: 14px;
+  color: var(--encre-doux);
+  font-size: 0.94rem;
+}
+
+.infos-date-ligne span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.infos-date-ligne svg {
+  width: 17px;
+  height: 17px;
+  color: var(--or);
+}
+
+.compteur {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  max-width: 480px;
+  margin: 28px auto 0;
+}
+
+.compteur-item {
+  position: relative;
+  padding: 8px 6px;
+}
+
+.compteur-item + .compteur-item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 18%;
+  height: 64%;
+  width: 1px;
+  background: rgba(200, 155, 60, 0.32);
+}
+
+.compteur-chiffre {
+  display: block;
+  font-family: var(--police-titres);
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  color: var(--encre);
+}
+
+.compteur-chiffre.tic {
+  animation: ticPop 0.3s var(--courbe);
+}
+
+@keyframes ticPop {
+  0% { transform: scale(1.06); color: var(--or); }
+  100% { transform: scale(1); color: var(--encre); }
+}
+
+.compteur-label {
+  display: block;
+  margin-top: 8px;
+  font-size: 0.65rem;
+  letter-spacing: 0.22em;
+  color: var(--or-fonce);
+}
+
+.compteur-termine {
+  margin: 22px 0 0;
+  font-family: var(--police-titres);
+  font-size: 1.35rem;
+  color: var(--or-fonce);
+}
+
+/* Venue & Map */
+.lieu-nom {
+  margin: 14px 0 2px;
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--encre);
+}
+
+.lieu-ville {
+  margin: 0 0 26px;
+  font-size: 0.94rem;
+  color: var(--encre-doux);
+}
+
+.carte-lieu {
+  position: relative;
+  max-width: 540px;
+  margin: 0 auto 28px;
+  padding: 10px;
+  border: 1px solid var(--or);
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: var(--ombre);
+}
+
+.carte-lieu::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(200, 155, 60, 0.32);
+  border-radius: 7px;
+  pointer-events: none;
+}
+
+.carte-lieu iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 6px;
+}
+
+.carte-lieu .coin {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  background: var(--or);
+  transform: rotate(45deg);
+  z-index: 2;
+}
+.carte-lieu .coin.tl { top: -5px; left: -5px; }
+.carte-lieu .coin.tr { top: -5px; right: -5px; }
+.carte-lieu .coin.bl { bottom: -5px; left: -5px; }
+.carte-lieu .coin.br { bottom: -5px; right: -5px; }
+
+.boutons-lieu {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.btn-or {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 26px;
+  border-radius: 999px;
+  border: 1px solid var(--or-fonce);
+  background: linear-gradient(135deg, #dfc078 0%, #c89b3c 55%, #a27722 100%);
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  box-shadow: var(--ombre-or);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-or:hover {
+  transform: translateY(-1px);
+}
+
+.btn-contour {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  border-radius: 999px;
+  border: 1px solid var(--or);
+  background: rgba(255, 255, 255, 0.88);
+  color: var(--or-fonce);
+  text-decoration: none;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.btn-contour:hover {
+  background: rgba(200, 155, 60, 0.12);
+  transform: translateY(-1px);
+}
+
+/* Footer */
+.footer {
+  padding: 52px 0 60px;
+  text-align: center;
+  border-top: 1px solid rgba(200, 155, 60, 0.25);
+  background: linear-gradient(180deg, transparent, rgba(243, 213, 192, 0.22));
+}
+
+.footer-noms {
+  margin: 0 0 10px;
+  font-family: var(--police-titres);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--encre);
+}
+
+.footer-noms .amp {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--or);
+}
+
+.footer-date,
+.footer-heure {
+  margin: 0 0 4px;
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  color: var(--encre-doux);
+}
+
+.rosace {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  max-width: 240px;
+  margin: 18px auto 0;
+}
+
+.rosace .ligne {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(200, 155, 60, 0.45), transparent);
+}
+
+.rosace svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Scroll Reveals */
+.reveal,
+.reveal-opacite {
+  opacity: 0;
+  transition: opacity 0.75s var(--courbe), transform 0.75s var(--courbe);
+}
+
+.reveal {
+  transform: translateY(20px);
+}
+
+.reveal.visible,
+.reveal-opacite.visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (max-width: 680px) {
+  .ouverture-contenu {
+    width: calc(100% - 32px);
+    padding: 30px 20px;
+  }
+
+  .hero {
+    padding: 64px 16px 76px;
+  }
+
+  .hero-lang-toggle {
+    top: 12px;
+    right: 12px;
+  }
+
+  .nav-inner {
+    padding: 10px 14px;
+  }
+
+  .section {
+    padding: 62px 0;
+  }
+
+  .carte-lieu iframe {
+    aspect-ratio: 4 / 3;
+  }
+
+  .boutons-lieu {
+    flex-direction: column;
+    align-items: stretch;
+    max-width: 320px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .bouton-musique {
+    width: 42px;
+    height: 42px;
+    right: 12px;
+    bottom: 12px;
+  }
+}
+
+@media (max-width: 768px) and (orientation: portrait) {
+  .ouverture-video {
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .ouverture-backdrop,
+  .hero-bg,
+  .fond-photo {
+    background-image: url("assets/hero-last-frame-mobile.jpg");
+    background-position: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .ouverture,
+  .gate-door,
+  .reveal,
+  .reveal-opacite,
+  .defiler svg {
+    transition: none !important;
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

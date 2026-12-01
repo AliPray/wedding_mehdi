@@ -4,7 +4,7 @@
    Music: assets/intro_song_classic.mp3 looping throughout visit
    ========================================================================== */
 const WEDDING_CONFIG = {
-  targetDateISO: "2026-12-20T16:30:00+01:00",
+  targetDateISO: "2026-12-20T20:00:00+01:00",
   venueName: "Dream Palace",
   lat: 35.6339782,
   lng: 10.7693756,
@@ -36,7 +36,7 @@ const TRANSLATIONS = {
       "Après tant de beaux moments partagés, nous unirons nos vies entourés de celles et ceux qui nous sont chers. Votre présence est le plus précieux des cadeaux.",
     cdEyebrow: "LE GRAND JOUR APPROCHE",
     cdDate: "Dimanche 20 Décembre 2026",
-    cdTime: "16:30",
+    cdTime: "20:00",
     cdTitle: "Compte à rebours",
     cdDays: "JOURS",
     cdHours: "HEURES",
@@ -70,7 +70,7 @@ const TRANSLATIONS = {
       "After sharing so many wonderful moments together, we are uniting our lives surrounded by those we hold dearest. Your presence is the most precious gift of all.",
     cdEyebrow: "THE BIG DAY IS APPROACHING",
     cdDate: "Sunday, December 20, 2026",
-    cdTime: "16:30",
+    cdTime: "20:00",
     cdTitle: "Countdown",
     cdDays: "DAYS",
     cdHours: "HOURS",
